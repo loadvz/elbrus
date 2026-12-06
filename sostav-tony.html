@@ -1,0 +1,89 @@
+<html><head>
+<title>[ELBRUS]Tony</title>
+<bgsound src="arab.mp3" loop="1">
+<style type=text/css>
+BODY { background: #336699; background-repeat: no-repeat; }
+border="0" HSPACE="0" VSPACE="0"><br>
+<br>
+</style>
+</head>
+<meta http-equiv=Content-Type content="text/html; charset=windows-1251">
+<meta http-equiv=Content-Language content=ru>
+
+<body topmargin=0 leftmargin=0 marginheight=0 marginwidth=0 bgcolor=#336699 text=#ffffff link=#FFCC00 vlink=#FFCC00 style="background-image: url('minaret.gif')">
+<p><font size="5" face="Times New Roman">
+<br>
+</font></p>
+<br><br><br><br><br>
+<p align=center><font face="Times New Roman"><b><font color=#ffcc00 style="font-size: 18pt">
+&nbsp;&nbsp;&nbsp;&nbsp;[Elbrus]<a title="Выйти на общую страницу состава?" href="sostav.html"><font color="#FF9933">Tony</font></a>
+<img border="0" src="russ.gif" width="40" height="30"><br>
+</font></b></font>
+<img border="0" src="crown.gif" width="30" height="23" alt="Королева морей"><font face="Times New Roman"><b><font color=#FFFF00 style="font-size: 18pt">&nbsp;<i>король</i> </font></b>&nbsp;</font><img border="0" src="king_rul.gif" width="38" height="28" alt="Король" vspace="6"><font face="Times New Roman"><font color=#ffcc00 style="font-size: 18pt"><b><br>
+Евдокимов <font color=#FF9933 style="font-size: 18pt"> Андрей</font><font color=#ffcc00 style="font-size: 18pt">
+Владимирович<br><a href="mailto:evdokimovsar@mail.ru">
+<font color="#00CC00">evdokimovsar@mail.ru</font></a><br></font>
+<font color=#FFFF00 style="font-size: 18pt">Д.Р. - 1
+августа 1980 г.</font><font color=#ffcc00 style="font-size: 18pt"><br>
+г. Саратов, Россия.<br>&nbsp;</font></b></font><p align=center>&nbsp;<p align=center>
+	<font color="#000000" face="Fixedsys">Опции игры: 5000,
+	Pt 0-30, суша<br><br>
+	Люблю Алжир и Турцию, не люблю почему то Польшу</font><p align=center>
+	<br><img border="0" src="poskakal.gif" width="60" height="40">
+
+<div style="position: absolute; width: 158px; height: 222px; z-index: 1; left: 720px; top: 50px" id="layer1">
+	<p align="center"><a href="index.htm"><img src="elbvlogo.gif" width=88 height=31 border=1 vspace=14 alt="CLAN [ELBRUS] - Главная страница"></a></p></div>
+	<p align="center">&nbsp;</p>
+	<DIV id=divBg>
+<a href="gallery/image16.htm" target="_blank">
+<IMG class="thi" alt="[Elbrus]tony, Король на ГС" border=0 height=90 style="margin left: 120"
+src="gallery/th_image16.jpg"  width=120></a></DIV>
+<DIV id=divContent></div>
+
+<SCRIPT>
+ie=document.all?1:0
+n=document.layers?1:0
+bgWidth=600
+var move=1;
+bgSpeed=10
+var moveOnScroll=false
+var tim;
+var ltop;
+function makeObj(obj){
+    this.css=(n) ? eval('document.'+obj):eval(obj+'.style')						
+	this.go=0
+	this.width=n?this.css.document.width:eval(obj+'.offsetWidth')
+	this.right=b_getright
+}
+function b_getright(){
+	var gright=(n) ? eval(this.css.right):eval(this.css.pixelRight);
+	return gright; 
+}
+function slideIn(){
+	if(oBg.right(20)<-move){
+		oBg.css.right=oBg.right(20)+move
+		tim=setTimeout("slideIn()",bgSpeed)
+	}
+}
+function checkScrolled(){
+	if(!Bg.go) oBg.css.top=eval(scrolled)+ltop
+	if(n) setTimeout('checkScrolled(200)',30)
+}
+function slideBgInit(){
+	oBg=new makeObj('divBg')
+	scrolled=n?"window.pageYOffset":"document.body.scrollTop"
+	oBg.css.right=-oBg.width
+	oBg.css.visibility='visible'
+	slideIn()
+	if(moveOnScroll) ie?window.onscroll=checkScrolled:checkScrolled();
+}
+onload=slideBgInit;
+</SCRIPT>
+<STYLE>#divBg {
+	POSITION: absolute; TOP: 140px; VISIBILITY: hidden; 
+}
+#divContent {
+	POSITION: absolute; WIDTH: 100%; Z-INDEX: 20
+}
+</STYLE>
+</BODY></html>

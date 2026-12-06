@@ -1,0 +1,393 @@
+<html>
+<head>
+<title>Новости:</title>
+<bgsound src="436.mid" loop="1">
+<meta http-equiv="Content-Type" content="text/html; charset=windows-1251">
+<meta http-equiv="Content-Language" content="ru">
+</head>
+<body bgcolor=#0094AD MARGINWIDTH=0 MARGINHEIGHT=0 link=#0000FF alink=#9999FF vlink=#663399 background="77.gif">
+<center>
+&nbsp;<table border="0" width="98%"><tr><td><table width=100%><tr><td width=131 valign=middle>&nbsp;
+</td><td align=center><font color="#99ff99" style="font-size: 32pt">
+Новости:
+</font>
+
+<style type="text/css">
+#floater {LEFT: 15px; POSITION: absolute; TOP: 10px; VISIBILITY: visible; WIDTH: 150px; Z-INDEX: 10}
+
+
+.font1 {COLOR: #000000; font:13px Verdana;}
+.style1 {
+	color: #0000FF;
+}
+.style2 {
+	color: #FFFFFF;
+}
+.font3{font-size:11px;font-weight:700;}.font2{font-size:11px;font-weight:400;}td{font-family:Verdana;}</style> 
+
+
+<table border="4" bgcolor="#0094AD" CELLPADDING="5" id="floater" style="position: absolute; left: 22px; top: 18px; width: 102px; height: 57px">
+<tr><td background="77.gif" align="center">
+<font size="2" face="Fixedsys">
+<a href="index.htm" target="_top">
+<img src="elbvlogo.gif" border=1 alt="CLAN [ELBRUS] - Главная страница" width="88" height="31"></a><br>
+<a title="Форум клана [Elbrus]" href="http://forumelbrus.fastbb.ru/">Форум</a>
+<a title="League Cossackers Net" href="http://newlcn.com/temp_games.php">LCN</a></font></td></tr></table>
+
+<script language="JavaScript">
+<!--
+self.onError=null;
+currentX = currentY = 0; 
+whichIt = null; 
+lastScrollX = 0; lastScrollY = 0;
+NS = (document.layers) ? 1 : 0;
+IE = (document.all) ? 1: 0;
+function heartBeat() {
+if(IE) { diffY = document.body.scrollTop; diffX = document.body.scrollLeft; }
+if(NS) { diffY = self.pageYOffset; diffX = self.pageXOffset; }
+if(diffY != lastScrollY) {
+percent = .1 * (diffY - lastScrollY);
+if(percent > 0) percent = Math.ceil(percent);
+else percent = Math.floor(percent);
+if(IE) document.all.floater.style.pixelTop += percent;
+if(NS) document.floater.top += percent; 
+lastScrollY = lastScrollY + percent;
+}
+if(diffX != lastScrollX) {
+percent = .1 * (diffX - lastScrollX);
+if(percent > 0) percent = Math.ceil(percent);
+else percent = Math.floor(percent);
+if(IE) document.all.floater.style.pixelLeft += percent;
+if(NS) document.floater.left += percent;
+lastScrollX = lastScrollX + percent;
+} 
+}
+function checkFocus(x,y) { 
+stalkerx = document.floater.pageX;
+stalkery = document.floater.pageY;
+stalkerwidth = document.floater.clip.width;
+stalkerheight = document.floater.clip.height;
+if( (x > stalkerx && x < (stalkerx+stalkerwidth)) && (y > stalkery && y < (stalkery+stalkerheight))) return true;
+else return false;
+}
+function grabIt(e) {
+if(IE) {
+whichIt = event.srcElement;
+while (whichIt.id.indexOf("floater") == -1) {
+whichIt = whichIt.parentElement;
+if (whichIt == null) { return true; }
+}
+whichIt.style.pixelLeft = whichIt.offsetLeft;
+whichIt.style.pixelTop = whichIt.offsetTop;
+currentX = (event.clientX + document.body.scrollLeft);
+currentY = (event.clientY + document.body.scrollTop); 
+} else { 
+window.captureEvents(Event.MOUSEMOVE);
+if(checkFocus (e.pageX,e.pageY)) { 
+whichIt = document.floater;
+StalkerTouchedX = e.pageX-document.floater.pageX;
+StalkerTouchedY = e.pageY-document.floater.pageY;
+} 
+}
+return true;
+}
+function moveIt(e) {
+if (whichIt == null) { return false; }
+if(IE) {
+newX = (event.clientX + document.body.scrollLeft);
+newY = (event.clientY + document.body.scrollTop);
+distanceX = (newX - currentX); distanceY = (newY - currentY);
+currentX = newX; currentY = newY;
+whichIt.style.pixelLeft += distanceX;
+whichIt.style.pixelTop += distanceY;
+if(whichIt.style.pixelTop < document.body.scrollTop) whichIt.style.pixelTop = document.body.scrollTop;
+if(whichIt.style.pixelLeft < document.body.scrollLeft) whichIt.style.pixelLeft = document.body.scrollLeft;
+if(whichIt.style.pixelLeft > document.body.offsetWidth - document.body.scrollLeft - whichIt.style.pixelWidth - 20) whichIt.style.pixelLeft = document.body.offsetWidth - whichIt.style.pixelWidth - 20;
+if(whichIt.style.pixelTop > document.body.offsetHeight + document.body.scrollTop - whichIt.style.pixelHeight - 5) whichIt.style.pixelTop = document.body.offsetHeight + document.body.scrollTop - whichIt.style.pixelHeight - 5;
+event.returnValue = false;
+} else { 
+whichIt.moveTo(e.pageX-StalkerTouchedX,e.pageY-StalkerTouchedY);
+if(whichIt.left < 0+self.pageXOffset) whichIt.left = 0+self.pageXOffset;
+if(whichIt.top < 0+self.pageYOffset) whichIt.top = 0+self.pageYOffset;
+if( (whichIt.left + whichIt.clip.width) >= (window.innerWidth+self.pageXOffset-17)) whichIt.left = ((window.innerWidth+self.pageXOffset)-whichIt.clip.width)-17;
+if( (whichIt.top + whichIt.clip.height) >= (window.innerHeight+self.pageYOffset-17)) whichIt.top = ((window.innerHeight+self.pageYOffset)-whichIt.clip.height)-17;
+return false;
+}
+return false;
+}
+function dropIt() {
+whichIt = null;
+if(NS) window.releaseEvents (Event.MOUSEMOVE);
+return true;
+}
+if(NS) {
+window.captureEvents(Event.MOUSEUP|Event.MOUSEDOWN);
+window.onmousedown = grabIt;
+window.onmousemove = moveIt;
+window.onmouseup = dropIt;
+}
+if(IE) {
+document.onmousedown = grabIt;
+document.onmousemove = moveIt;
+document.onmouseup = dropIt;
+}
+if(NS || IE) action = window.setInterval("heartBeat()",1);
+// -->
+</script> 
+
+
+</td><td width=131>&nbsp;</td></table></td></tr><tr><td><p align="center">&nbsp;</p>
+		<p align="center"><IMG SRC="ustav.gif" HSPACE="0" VSPACE="0"></p>
+	  <p align="center">&nbsp;</p>
+	  <p align="left"><font color="#FF0000"><span lang="en-us">18</span>.<span lang="en-us">10</span>.2011<span lang="en-us"> -&nbsp; </span> </font>Принят в клан, скромный друг Тони - <font color="#FFFFFF">
+		<span lang="en-us">Alemix</span></font>, действительно уже пора было узаконить присутствие в клане!  <img src="http://www.kolobok.us/smiles/artists/laie/Laie_2.gif" border="0"></p>
+	  <p align="left">&nbsp;</p>
+		<p align="left"><font color="#FF0000"><span lang="en-us">16</span>.<span lang="en-us">11</span>.200<span lang="en-us">9 
+		-&nbsp; </span></font>Принят в клан, заядлый любитель игры <span lang="en-us">no rules</span> - <font color="#FFFFFF"> <span lang="en-us">MrPorshe</span></font>, где, как не у нас, место 
+		именно таким игрокам!<span lang="en-us"><br>
+		</span>Поздравляем Саня с 
+		новым, реально ноу-рульным домом! Надеемся тебе у нас тут будет то что 
+		нужно, и ты останешься уже навсегда...<span lang="en-us"> </span> <img src="http://elbrus.clan.su/smiles/sm93.gif" alt="" border="0"></p>
+      <p align="left"><font color="#FF0000"><span lang="en-us"></span></font></p>
+      <p align="left">&nbsp;</p>
+      <p align="left"><font color="#FF0000"><span lang="en-us">15</span>.<span lang="en-us">03</span>.200<span lang="en-us">9 
+		- </span> </font>Пополнение в наших рядах -<font color="#FFFFFF"><span lang="en-us">
+      </span>StreloK</font>, Саша, прими наши поздравления!	  </p>
+<p align="left">&nbsp;</p>
+		<p align="left"><font color="#FF0000"><span lang="en-us">21</span>.<span lang="en-us">11</span>.2008<span lang="en-us"> 
+		- </span> </font>И<span lang="en-us"> </span>ещё такая новость - наш<font color="#FF0000"> </font>
+		<a style="color: #FFFFFF; text-decoration: none" href="http://clan-elbrus.nm.ru/sostav-chrome.html">Chrome</a><b>
+		</b>наконец стал королём на геймспае!!
+		<img src="http://clan-elbrus.nm.ru/king_rul.gif" border="0"> с чем и 
+		поздравляем его! Ну теперь 
+		на очереди пора и лигу расшугать
+		<img src="http://elbrus.clan.su/smiles/sm93.gif" border="0"> И кстати он 
+	  уже добавил две номинации, в том числе и арт! </p>
+	  <p align="left"><font color="#FF0000"><span lang="en-us">22</span>.<span lang="en-us">09</span>.2008<span lang="en-us"> 
+		- </span> </font>
+		Заявка рекрута <font color="#FFFFFF">
+		<a href="http://clan-elbrus.nm.ru/sostav-chrome.html" style="text-decoration: none">
+		<font color="#FFFFFF">Chrome</font></a></font> на вступление 
+		в клан [Elbrus] рассмотренна ! <br>
+		Принято решение совета клана - <b>ПРИНЯТ </b>
+		<img border="0" src="smiles/fun.gif" width="90" height="26"> <br>
+		<i><b>Роман</b>,<span lang="en-us"> </span>мы тебя все поздравляем с 
+		этим событием. Чувствуй себя как дома в нашем дружном клане Ельбрус <br>
+		Желаем тебе много побед в ЛЦН лиге и успешного освоения новых номинаций. 
+		(no rules...) <br>
+		</i><br>
+&nbsp;</p>
+		<p align="left"><font color="#FF0000">11.<span lang="en-us">07</span>.2008 </font>
+		- Заявка <span class="style2">FOSA</span> на вступление в клан
+		<span class="style1">[Elbrus]</span> рассмотрена!&nbsp; Принято 
+		единогласное решение совета клана - ПРИНЯТ <br>
+		Алексей, наконец-то мы тебя дождались. Очень рады видеть тебя в наших 
+		рядах.<br>
+		Поздравляем, и желаем тебе хорошего настроения в нашем дружном и 
+		стабильном клане!&nbsp;&nbsp; </p>
+		<p align="left">&nbsp;</p>
+		<p align="left"><font color="#FF0000">1<span lang="en-us">4</span>.<span lang="en-us">04</span>.200<span lang="en-us">7
+		</span></font>- Ровно год прошел после последнего приема новичков в клан 
+		и наконец у нас снова пополнение. В ряды нашего дружного клана влился 
+		 игрок<font color="#FFFFFF"> [Elbrus]-Indigo</font>, 
+		который порадовал нас своими способностями<span lang="en-us"> </span>-<span lang="en-us">
+		</span>еще совсем недавно, в январе месяце этого года он первый раз 
+		начал играть в Казаки по сети, а уже сейчас уверенно побеждает в морских 
+		баталиях и играет в LCN </p>
+		<p align="center">&nbsp;</p>
+		<p align="left"><font color="#FF0000">16.11.2006</font> - Итак безумное 
+		лето закончилось, дело к зиме... Наш клан, несмотря ни на что, стал ещё 
+		намного дружнее! Ну и явно налицо качественный рост, почти уже все 
+		игроки клана принимают участие&nbsp; в лиге, сражаются с титанами 
+		казацкого мира....</p>
+		<p align="left">&nbsp;</p>
+		<p align="left"><font color="#FF0000">Май.2006</font> - Сложный период в 
+		жизни клана<span lang="en-us">.</span> Из-за разногласий ушёл из клана
+		<span lang="en-us">NV</span>,<span lang="en-us"> </span>за ним 
+		последовал уже в июне и <span lang="en-us">AchilLes</span>, ведь он 
+		из-за <span lang="en-us">NV </span>и вступил когда-то в клан. Сразу 
+		после ухода <span lang="en-us">NV </span>нашёл повод уйти и
+		<span lang="en-us">Anubis</span>, тут же и <span lang="en-us">Apostol'</span>у 
+		деваться некуда было, ведь это его друг.</p>
+		<p>&nbsp;</p>
+		<p><font color="#FF0000">13.04.2006</font> - В к<span lang="ru">л</span>ан 
+		вступил<span lang="ru"> </span><font color="#FFFFFF">Apostol</font><span lang="ru">.&nbsp; </span>Да пускай 
+		ему сопутствует 
+		удача...<br>
+&nbsp;</p>
+		<p><font color="#FF0000">22.03.2006</font> - <span lang="ru">Хух, снова новости писать,
+		<img border="0" src="smiles/sm112.gif" width="28" height="20"> теперь 
+		ещё и </span><font color="#FFFFFF">[Elbrus]Udjin<span lang="ru"> </span></font>
+		<span lang="ru">стал на </span>GS<span lang="ru"> </span>
+		<font color="Black"><span lang="ru">таким вот -
+		<img border="0" src="king_rul.gif" width="38" height="28"><br> Сейчас 
+		посчитаем сколько у нас этих королей развелось в </span></font><b><font color="#0000FF">Elbrus...<br></font></b>
+		<span lang="ru">Ой, 9, ну почти все уже</span><font color="Black"><span lang="ru"> 
+		<img border="0" src="liba1.gif" width="15" height="15"><br></font>
+		<font color="#FFFF00">Поздравляем Евгений!</font><font color="Black"> 
+		Давай же теперь рви всех ещё сильнее. Чтобы все знали кто такие ребята с </font><b><font color="#0000FF">Elbrus<span lang="ru"> </span></font></b><font color="Black">
+<img border="0" src="iamtheking.gif" width="64" height="46"></font></p>
+		<p><font color="Black"><span lang="ru">&nbsp;&nbsp;</span></font></p>
+		<p><font color="#FF0000">20.02.2006</font> - <span lang="ru">Ну вот, 
+		снова новости писать,
+		<img border="0" src="smiles/sm112.gif" width="28" height="20"> теперь 
+		ещё и </span><font color="#FFFFFF">[Elbrus]Andrey<span lang="ru">,
+		</span></font><span lang="ru">поднял якорь как обычно на </span>GS<span lang="ru">, 
+		а там корона </span><font color="Black">
+		<span lang="ru">
+<img border="0" src="crown.gif" width="30" height="23">&nbsp; </span></font> </p>
+		<p><font color="Black"><span lang="ru">В общем поздравляем Андрея что он 
+		теперь стал таким -
+		<img border="0" src="king_rul.gif" width="38" height="28"> и напоминаем 
+		что для </span></font><b><font color="#0000FF">Elbrus</font></b><font color="Black">'<span lang="ru">а 
+		это только самое начало карьеры! Ещё надо добиться больших успехов в 
+		лиге, освоить так же сильно хотя бы ещё одну номинацию... + есть все 
+		задатки дослужиться до определённого титула в клане... Дальнейших 
+		успехов тебе Андрей..!</span></font></p>
+		<p><font color="Black"><span lang="ru">&nbsp;</span></font></p>
+		<p><font color="#FF0000">19.01.2006 </font> -<span lang="ru"> 
+		Теперь и</span> <font color="#FFFFFF">[Elbrus]-NUARA</font><span lang="ru"> 
+		в наших рядах! Давно <a href="gallery2/image31.htm">Татьяну</a> 
+		приглашали и вот, решилась! </span><a href="sostav-nuara.html">
+		<img border="0" src="lodka.gif" width="50" height="53"></a> </p>
+		<p align="center">&nbsp;</p>
+		<p><font color="#FF0000">23.12.2005 </font> -<span lang="ru"> 
+		Поздравляем</span> <font color="#FFFFFF">[Elbrus]Planokur</font>'<span lang="ru">а
+		<img border="0" src="happy.gif" width="47" height="43"> со вступлением в 
+		наш клан! Долгой и счастливой тебе жизни под нашими 
+		знамёнами! Записывайся и рви всех на </span>LCN </p>
+		<p>&nbsp;</p>
+		<p align="left"><font color="#FF0000">16.12.2005</font> - Снова 
+		пополнение в клане. Теперь к нам присоединился <span lang="ru">истинный</span>
+		<span lang="ru">моряк</span><img border="0" src="moreman.gif" width="44" height="40" alt="Мореман"><span lang="ru">из</span> 
+		Владивостока. <font color="#FFFFFF">[Elbrus]Andrey</font>, интересной 
+		жизни желаем тебе в нашем клане. Развивайся сам и двигай клан к тому 
+		же... <img border="0" src="wink.gif" width="15" height="15"> </p>
+		<p align="center">&nbsp;</p>
+		<p align="left">
+<font color="#FF0000">01.12.2005</font><font color="Black"> -&nbsp;
+		<span lang="ru">Итак, первый день зимы - свалилась корона на ГС сервере 
+на </span> </font> <font color="#FFFFFF">[Elbrus]<span lang="en-us">Vatanen</span></font><font color="Black"> </font>
+<font color="#FF0000"> ! Поздравляем</font><span lang="ru"><font color="#00FFFF"> 
+Илью </font></span><font color="Black"><span lang="ru">с этим несчастьем <img border="0" src="smalking.gif" width="21" height="22"></span>
+		<span lang="ru">и желаем мочить всех этой короной
+<img border="0" src="crown.gif" width="30" height="23"> </span>&nbsp;</font></p>
+		<p align="center">&nbsp;</p>
+		<p align="left"><font color="#FF0000">16.10.2005 </font>-
+		<span lang="ru">Принят в клан</span> <font color="#FFFFFF">ANUBIS</font><span lang="ru">&nbsp;&nbsp;&nbsp; 
+		Успехов ему на полях сражений...</span></p>
+		<p align="left">&nbsp;</p>
+		<p align="left"><font color="#FF0000">8.06.2005 </font>-
+		<span lang="ru">Летний сезон новостей открываем приёмом в клан </span>
+		<font color="#FFFFFF"><span lang="en-us">AchilLes</span></font><span lang="en-us">'</span><span lang="ru">а, 
+		проявившим беспримерное упорство при вступлении... </span></p>
+		<p align="left"><font color="#FF0000">16.05.2005 </font>-
+		<span lang="ru">Новости на сегодня самые лучшие, почти все в сборе,
+		интенсивно принимаем участие в
+		<a href="http://league.cossackers.net/temp_games.php">Лиге </a>
+		</span>
+		<a href="http://league.cossackers.net/temp_games.php">LCN</a><span lang="ru">&nbsp;&nbsp;
+		<object classid="clsid:D27CDB6E-AE6D-11CF-96B8-444553540000" id="obj1" codebase="http://download.macromedia.com/pub/shockwave/cabs/flash/swflash.cab#version=6,0,40,0" border="0" width="60" height="60">
+			<param name="movie" value="30pt.swf">
+			<param name="quality" value="High">
+			<param name="wmode" value="transparent">
+			<param name="base" value="http://league.cossackers.net/30pt.php">
+			<embed src="30pt.swf" pluginspage="http://www.macromedia.com/go/getflashplayer" type="application/x-shockwave-flash" name="obj1" width="60" height="60" quality="High" wmode="transparent" base="http://league.cossackers.net/30pt.php"></object>
+&nbsp;
+		<object classid="clsid:D27CDB6E-AE6D-11CF-96B8-444553540000" id="obj2" codebase="http://download.macromedia.com/pub/shockwave/cabs/flash/swflash.cab#version=6,0,40,0" border="0" width="60" height="60">
+			<param name="movie" value="sea.swf">
+			<param name="quality" value="High">
+			<param name="wmode" value="transparent">
+			<param name="base" value="http://league.cossackers.net/sea.php">
+			<embed src="sea.swf" pluginspage="http://www.macromedia.com/go/getflashplayer" type="application/x-shockwave-flash" name="obj2" width="60" height="60" quality="High" wmode="transparent" base="http://league.cossackers.net/sea.php"></object>
+		</span></p>
+		<p align="left">&nbsp;</p>
+		<p align="left"><font color="#FF0000">24.04.2005 </font>-
+		<span lang="ru">Поздравляем </span><font color="#FFFFFF">[Elbrus]Udjin </font>
+		c <span lang="ru">принятием в клан.
+		<img border="0" src="sm111.gif" width="27" height="29"> Евгений проявил 
+		недюжинные усилия, за что был единогласно принят в клан. А так же за то 
+		что не стесняется любых опций игры. Желаем тебе быть активным игроком 
+		нашего клана... </span></p>
+		<p align="left">&nbsp;</p>
+		<p align="left"><font color="#FF0000">27.12.2004 </font>-
+		<span lang="ru">В клане пополнение - герцог </span><font color="Black">&nbsp;</font><font color="#FFFFFF">[Elbrus]Vatanen<span lang="ru">
+		</span></font><span lang="ru">(</span>aka <span lang="ru">
+		<font color="#C0C0C0">Ватанен Илья</font>).&nbsp;&nbsp; Просим любить и 
+		жаловать, и поздравляем с новым законным местом обитания!&nbsp; (на море<img border="0" src="moreman.gif" width="44" height="40"> 
+		потренируем, да и с артом!</span><span lang="ru">&nbsp; 
+		Кстати неплохо ты меня пощимил
+		<img border="0" src="wink.gif" width="15" height="15">, еле отбился. Ещё 
+		не известно чем бы закончилось, если бы не мой  модем... Вот это 
+&quot;не любитель арта&quot;, а что будет если потренироваться..?</span><font color="Black"><span lang="ru"><img border="0" src="sm299.gif" width="31" height="16"></span></font><span lang="ru">;)</span></p>
+		<p align="left"><span lang="ru">&nbsp;</span></p>
+		<p align="left"><font color="#FF0000">10.11.2004 </font>-
+		<span lang="ru">Запланированное пополнение - у нас герцоги </span><font color="Black"><span lang="ru"><img border="0" src="sm299.gif" width="31" height="16"></span> </font>
+		<font color="#FFFFFF">[Elbrus]tony</font> <span lang="ru">и </span>
+		<font color="#FFFFFF">[Elbrus]Kxepal </font><font color="Black"><span lang="ru"><img border="0" src="sm299.gif" width="31" height="16"></span></font>!&nbsp; 
+		<span lang="ru">Поздравляем этих доблестных казакеров и желаем им 
+		достойно / продуктивно занять места в нашем стабильном клане...&nbsp;&nbsp;
+		</span></p>
+		<p align="left">&nbsp;
+</p>
+		<p align="left">
+<font color="#FF0000">24.10.2004</font><font color="Black"> - <span lang="ru">
+		Наконец-то мы &quot;переползли&quot; на новый хостинг&nbsp;
+		<img border="0" src="liba1.gif" width="15" height="15"></span></font></p>
+		<p align="left"><span lang="ru">&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;
+		</span><img border="0" src="ballf.gif" width="21" height="21"><font color="Black"><span lang="ru"> 
+		Нет баннеров </span></font></p>
+		<p align="left"><span lang="ru">&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;
+		</span><img border="0" src="ballf.gif" width="21" height="21"><font color="Black"><span lang="ru"> 
+		Быстрая загрузка</span></font></p>
+		<p align="left"><span lang="ru">&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp; 
+		(старые сайты остались невидимыми в резерве и</span> <span lang="ru">с 
+		них запущена автоматическая переадресовка</span>)<span lang="ru">.</span></p>
+		<p align="left"><font color="Black"> <span lang="ru">&nbsp;</span></font>&nbsp;</p>
+	  <font color="#FF0000">&nbsp;</font>
+<p align="left"><font color="#FF0000">1.07.2004</font><font color="Black"> - 
+		<span lang="ru">Новый летний месяц начался с пополнения клана - у нас 
+		новый Герцог - </span> </font>
+		<font color="#FFFFFF"> [Elbrus]Karagi<span lang="ru"> </span></font>
+		<span lang="ru">(это наш, давно знакомый </span><font color="#C0C0C0">
+  Baron_Gotar</font>)<span lang="ru">.</span></p>
+			<p align="center">&nbsp;</p>
+		<p align="left">
+<font color="#FF0000">25.06.2004</font><font color="Black"> - <span lang="ru">С 
+		понедельника у нас играет новый маркиз - </span> </font>
+		<font color="#FFFFFF"> [ELBRUS]DOBERMAN</font><font color="Black"><span lang="ru">&nbsp;
+		</span>
+<img border="0" src="attention.gif" width="26" height="27"> (<span lang="ru">это 
+		наш, уже давно знакомый </span> </font><font color="#C0C0C0"> ALEXANDR 
+		MAKEDON</font><font color="Black"><span lang="ru">, прошёл все инстанции приёма в клан</span>)<span lang="ru">.&nbsp; 
+	  Поздравляем и желаем приятной жизни в клане!</span></font></p>
+		<p align="left">&nbsp;
+</p>
+		<p align="left">
+<font color="#FF0000">22.05.2004</font><font color="Black"> -&nbsp;</font>Поздравляем<span lang="ru">
+		<font color="#00FFFF">Василия</font><font color="Black"> 
+		-</font></span><font color="Black"> </font><font color="#FFFFFF">[Elbrus] NV<span lang="en-us">
+</span></font><font color="Black"> <span lang="ru">с новым 
+		королевским <img border="0" src="smalking.gif" width="21" height="22"></span>
+	  <span lang="ru">званием на </span>GameSpy!</font></p>
+		<p align="left">&nbsp;</p>
+		<font color="#FF0000">
+		<p><font color="#FF0000">07.04.2004</font> <font color="Black">- Итак, у нас в клане новый Граф - </font>
+          <font color="#FFFFFF"> [ELBRUS]Riga</font>         <em>(через пару лет переименовался в &quot;Partyziz&quot;, чтобы не путали с другими &quot;Ригами&quot;:)</em>.	  
+		<font color="Black"><span lang="ru">
+Поздравляем</span> его с двойным праздником - Д.Р. дочки (7лет), и с официальным зачислением в наш коллектив!!
+<p>&nbsp;        
+<p>
+  <span lang="ru">
+  <font color="#FF0000">25.03.2004</font><font color="Black"> - Начало &quot;эпохи&quot; возрождения и расцвета клана, 
+    переезд на новый сайт!
+  <img border="0" src="rouse.gif" width="53" height="75"></font></span><font color="Black"><p>
+<br>
+<br>
+<br><span lang="ru">
+<a title="на случай временных слётов форумов" href="http://xbase.ru/guestbook/?login=guestelbrus">
+Гостевая книга</a></span>
+<br>
+<a title="пишем на этот адрес пожелания/замечания по сайту" href="mailto:elbrus-vladimir@inbox.ru">Администратор сайта</a>
+</td></tr><tr><td>&nbsp;
+		</td></tr></table></body></html>
