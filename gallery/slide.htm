@@ -1,0 +1,65 @@
+<?xml version="1.0"?>
+<html><head><meta name="generator" content="ReaGallery 3.0.19"/><title>Slide show - Gallery Elbrus</title><link rel="stylesheet" type="text/css" href="res/rg.css"/><script src="res/slideshow.js">//</script><script>
+          var imgss = new Array("image1.jpg","image3.jpg","image4.jpg","image5.jpg","image6.jpg","image7.jpg","image8.jpg","image9.jpg","image11.jpg","image12.jpg","image13.jpg","image14.jpg","image15.jpg","image18.jpg","image19.jpg","image20.jpg","image10.jpg","image21.jpg","image22.jpg","image24.jpg","image25.jpg","image26.jpg","image27.jpg","image28.jpg","image29.jpg","image30.jpg","image31.jpg","image32.jpg","image33.jpg","image23.jpg");
+          var tID = 0;
+          function setLinks(num) {
+            cntr.innerHTML = "" + num;
+            stopLink1.href = "image" + num + ".htm";
+            stopLink2.href = "image" + num + ".htm";
+            if (num == 1) {
+              firstImg.src = "res/first-d.gif";
+              prevImg.src = "res/back-d.gif";
+              firstLink.disabled = true;
+              prevLink.disabled = true;
+            } else {
+              firstImg.src = "res/first.gif";
+              prevImg.src = "res/back.gif";
+              firstLink.disabled = false;
+              prevLink.disabled = false;
+            }
+            var myImage = new Image;
+            if (num == imgss.length) {
+              lastImg.src = "res/last-d.gif";
+              nextImg.src = "res/next-d.gif";
+              lastLink.disabled = true;
+              nextLink.disabled = true;
+              myImage.src = imgss[0];
+            } else {
+              lastImg.src = "res/last.gif";
+              nextImg.src = "res/next.gif";
+              lastLink.disabled = false;
+              nextLink.disabled = false;
+              var myImage = new Image;
+              myImage.src = imgss[num];
+            }
+          }
+          function initSlideshow() {
+            initTransitions(imgObj, imgss, "Fade");
+            count = 0;
+            if (location.search.length != 0) {
+              var qr = location.search.substring(1, location.search.length);
+              try {
+                count = (parseInt(qr) - 1) % imgss.length;
+              } catch (e) {
+                count = 0;
+              } finally {}
+            }
+            count = Math.max(0, count);
+            setLinks(count + 1);
+            imgObj.src = imgss[count];
+            tID = setTimeout("doTrans();", 7*1000);
+          }
+          function doTrans() {
+            clearTimeout(tID);
+            transition();
+            setLinks(count % imgss.length + 1);
+            tID = setTimeout("doTrans();", 7*1000);
+          }
+          function doTransEx(pos) {
+            if (Math.abs(pos) != pos) return;
+            clearTimeout(tID);
+            transitionEx(pos);
+            setLinks(count % imgss.length + 1);
+            tID = setTimeout("doTrans();", 7*1000);
+          }
+        </script></head><body onLoad="initSlideshow();"><bgsound loop="-1" src="res/music.mid"/><table width="100%" cellpadding="0" cellspacing="0"><tr><td class="top" width="100%" valign="top"><h1>Slide show: Gallery Elbrus (image <span id="cntr">1</span> of 40)</h1><div class="nav2"><a id="stopLink1" href="image.htm"><img src="res/pause.gif" width="24" height="23" border="0" alt="Stop slideshow" hspace="10"/></a><img src="res/line.gif" width="1" height="23" hspace="5"/><a id="firstLink" href="javascript:doTransEx(0);"><img id="firstImg" src="res/first.gif" width="16" height="23" border="0" hspace="10"/></a><a id="prevLink" href="javascript:doTransEx(count-1);"><img id="prevImg" src="res/back.gif" width="57" height="23" border="0"/></a><a id="nextLink" href="javascript:doTransEx(count+1);"><img id="nextImg" src="res/next.gif" width="57" height="23" border="0" alt="Next image..."/></a><a id="lastLink" href="javascript:doTransEx(imgss.length-1);"><img id="lastImg" src="res/last.gif" width="16" height="23" border="0" alt="Last image..." hspace="10"/></a></div></td><td class="top" width="187" valign="top"><img src="res/pause2.gif" width="187" height="121" border="0" alt="Stop slideshow" align="right" usemap="#slideshow"/><map name="slideshow"><area id="stopLink2" shape="circle" coords="132,88,31" href="image.htm"/><area shape="default" nohref=" "/></map></td></tr></table><table width="100%" cellpadding="0"><tr><td class="ths3"></td><td><img vspace="0" id="imgObj"></img></td></tr></table><br/><table width="100%" cellpadding="0" cellspacing="0"><tr><td><h6>Copyright © [Elbrus]</h6></td></tr></table></body></html>
